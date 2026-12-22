@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101d2c;
+  --color-navy-950: #0b1520;
+  --color-navy-800: #1c2c3e;
+  --color-gold: #c6a46a;
+  --color-gold-deep: #7a5c2e;
+  --color-ivory: #f7f5f0;
+  --color-sand: #efebe2;
+  --color-line: #ddd8cc;
+  --color-charcoal: #252525;
+  --color-muted: #595959;
+
+  --font-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] leading-[1.6] text-charcoal antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-serif text-navy;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  ::selection {
+    background: #e9dcc0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  /* Body-copy links look like links. */
+  .prose-uni a:not(.btn-primary):not(.btn-secondary):not(.btn-gold),
+  a.text-link {
+    @apply text-navy underline decoration-gold decoration-1 underline-offset-[3px] hover:decoration-2 hover:decoration-navy;
+  }
+  .prose-uni p + p {
+    @apply mt-4;
+  }
+  .prose-uni ul.bullets {
+    @apply mt-4 list-disc space-y-1.5 pl-5 marker:text-gold-deep;
+  }
+  .prose-uni ol.numbers {
+    @apply mt-4 list-decimal space-y-2 pl-5 marker:font-semibold marker:text-navy;
+  }
+  .label {
+    @apply text-sm font-semibold text-gold-deep;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-navy px-5 py-2.5 text-[15px] font-semibold text-white no-underline transition-colors hover:bg-navy-800;
+  }
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-[15px] font-semibold text-navy no-underline transition-colors hover:bg-[#d4b67f];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 border border-navy/30 bg-white px-5 py-2.5 text-[15px] font-semibold text-navy no-underline transition-colors hover:border-navy;
+  }
+  .field {
+    @apply w-full border border-[#b9b3a6] bg-white px-3 py-2.5 text-base text-charcoal placeholder:text-[#8a8a8a] focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/40;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[15px] font-semibold text-navy;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left text-[15px];
+  }
+  .data-table th,
+  .data-table td {
+    @apply border-b border-line px-3 py-3 align-top;
+  }
+  .data-table thead th {
+    @apply border-b-2 border-navy/70 bg-ivory font-semibold text-navy;
+  }
+  .note {
+    @apply border-l-[3px] border-gold bg-ivory px-4 py-3 text-[15px] text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Motion helpers ─────────────────────────────── */
+@keyframes kenburns {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+.kenburns {
+  animation: kenburns 9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img,
+.group:hover .img-zoom img,
+.group:focus-visible .img-zoom img {
+  transform: scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kenburns { animation: none !important; }
+  .img-zoom img { transition: none !important; transform: none !important; }
+}
