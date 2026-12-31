@@ -17,12 +17,13 @@ npm run preview   # serve the production build
 | Route               | Page                                   |
 | ------------------- | -------------------------------------- |
 | `/`                 | Home                                   |
-| `/about`            | About the University                   |
+| `/about`            | About the online school                 |
 | `/hotel-management` | Bachelor of Hotel Management programme |
-| `/campus`           | Campus & Facilities (gallery + lightbox) |
 | `/placements`       | Placements & Careers                   |
 | `/admissions`       | Admissions (eligibility, dates, FAQ, enquiry form) |
 | `/contact`          | Contact                                |
+| `/login`, `/register` | Student log in and registration (preview) |
+| `/my-application`   | Logged-in student's admission details (preview) |
 
 ## Editing content
 
@@ -34,7 +35,7 @@ The notices, event dates, quotes and facility details are sample content. Things
 `[square brackets]`. Replace everything with verified information before publishing.
 
 Images are in `public/images/` (Unsplash photos, free to use under the Unsplash licence).
-Replace them with campus photography using the same file names. Curriculum thumbnails are in
+Replace them with your own photography using the same file names. Curriculum thumbnails are in
 `public/images/curriculum/`, and the logo is `public/images/ustudy-logo.svg`.
 
 ## Enquiry forms
@@ -43,6 +44,11 @@ Forms validate fully on the client. Without a backend they **do not send anythin
 they show a message and a "Send by email" button that opens a pre-filled email to the admissions
 address. To post submissions to a real service (Formspree, a CRM webhook, etc.), set
 `ENQUIRY_ENDPOINT` in `src/data/site.ts`; the form will POST JSON to it.
+
+## Student accounts
+
+Registration, log in and applications are a preview: they are stored only in the visitor's browser
+(`src/lib/auth.tsx`). Connect a real authentication service there before launch.
 
 ## Deployment
 

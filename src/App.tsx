@@ -8,20 +8,23 @@ import PageTransition from './components/PageTransition'
 import Home from './pages/Home'
 import About from './pages/About'
 import Programme from './pages/Programme'
-import Campus from './pages/Campus'
 import Placements from './pages/Placements'
 import Admissions from './pages/Admissions'
 import Contact from './pages/Contact'
+import Account from './pages/Account'
+import MyApplication from './pages/MyApplication'
 import NotFound from './pages/NotFound'
 
 const routes = [
   { path: '/', el: <Home /> },
   { path: '/about', el: <About /> },
   { path: '/hotel-management', el: <Programme /> },
-  { path: '/campus', el: <Campus /> },
   { path: '/placements', el: <Placements /> },
   { path: '/admissions', el: <Admissions /> },
   { path: '/contact', el: <Contact /> },
+  { path: '/login', el: <Account mode="login" /> },
+  { path: '/register', el: <Account mode="register" /> },
+  { path: '/my-application', el: <MyApplication /> },
   { path: '*', el: <NotFound /> },
 ]
 

@@ -1,28 +1,37 @@
 import { Link } from 'react-router-dom'
+import { Check } from 'lucide-react'
 import PageBanner from '../components/PageBanner'
 import InnerLayout from '../components/InnerLayout'
 import Accordion from '../components/Accordion'
-import { curriculum, programme, programmeOutcomes, specialisations, university } from '../data/site'
+import { curriculum, programme, programmeOutcomes, university } from '../data/site'
 import { useSeo } from '../lib/useSeo'
 
 const sections = [
   { id: 'overview', label: 'Overview' },
   { id: 'structure', label: 'Programme structure' },
-  { id: 'specialisations', label: 'Specialisations' },
   { id: 'curriculum', label: 'Curriculum' },
-  { id: 'training', label: 'Practical training' },
+  { id: 'learning', label: 'Learning online' },
   { id: 'outcomes', label: 'Programme outcomes' },
   { id: 'careers', label: 'Careers' },
   { id: 'fees', label: 'Fees & how to apply' },
 ]
 
+const topicCount = curriculum.reduce((n, sem) => n + sem.topics.length, 0)
+const allTopics = [...new Set(curriculum.flatMap((sem) => sem.topics.map((t) => t.title)))]
+const inEverySemester = (title: string) => curriculum.every((sem) => sem.topics.some((t) => t.title === title))
+/** Built from the curriculum list, so this table and the Curriculum section always agree. */
+const structure = [
+  { title: 'Hotel departments', topics: allTopics.filter(inEverySemester) },
+  { title: 'Supporting subjects', topics: allTopics.filter((t) => !inEverySemester(t)) },
+]
+
 export default function Programme() {
-  useSeo('Bachelor of Hotel Management (BHM)', `${programme.name} at ${university.name}: four years, eight semesters, 22 weeks of industrial training. Curriculum, specialisations, eligibility and careers.`)
+  useSeo('Bachelor of Hotel Management (BHM)', `${programme.name} online at ${university.name}: two semesters covering food production, food and beverage service, front office, housekeeping and supporting subjects. Curriculum, eligibility and careers.`)
 
   return (
     <>
       <PageBanner title="Bachelor of Hotel Management (BHM)" image="hero-chef" alt="A chef working over a flaming pan in a professional kitchen" crumb="Bachelor of Hotel Management" parent={{ label: 'Academics', to: '/hotel-management' }}>
-        <p className="mt-2 text-white/85">Four-year undergraduate degree (Honours)</p>
+        <p className="mt-2 text-white/85">Online: {curriculum.length} semesters, {topicCount} topics</p>
       </PageBanner>
 
       <InnerLayout sections={sections}>
@@ -31,24 +40,22 @@ export default function Programme() {
           <p className="mt-4 text-[18px] leading-relaxed">
             The BHM prepares students to work in, and eventually manage, hotels and other hospitality businesses. It covers the four
             operating departments of a hotel (kitchen, food and beverage service, front office and housekeeping) and the
-            management subjects that sit on top of them: accounts, marketing, HR, law and revenue.
+            subjects that support them.
           </p>
           <p>
-            Roughly half of the first two years is practical work in the school’s kitchens, restaurant and labs. Semester V is spent
-            entirely on industrial training in a hotel. The last three semesters add management subjects, an elective in the
-            student’s chosen specialisation and a dissertation.
+            The programme runs over two semesters. Semester 1 introduces the four departments. Semester 2 returns to each of them
+            and adds Communicative English, Personality Development, Building Management, and Stores &amp; Stock Management.
           </p>
 
           <table className="data-table mt-8">
             <caption className="mb-2 text-left text-[15px] font-semibold text-navy">Programme at a glance</caption>
             <tbody>
               {[
-                ['Award', `${programme.name} (${programme.abbr}), Honours`],
+                ['Award', `${programme.name} (${programme.abbr})`],
                 ['Duration', programme.duration],
-                ['Total credits', programme.credits],
+                ['Topics', `${topicCount} (${curriculum.map((sem) => `${sem.topics.length} in ${sem.semester}`).join(', ')})`],
                 ['Intake', programme.intake],
-                ['Mode', 'Full-time, on campus'],
-                ['Industrial training', programme.industrialTraining],
+                ['Mode', 'Online'],
                 ['Medium of instruction', 'English'],
                 ['Eligibility', programme.eligibility],
               ].map(([k, v]) => (
@@ -63,39 +70,43 @@ export default function Programme() {
 
         <section id="structure" className="mt-14 scroll-mt-24">
           <h2 className="text-[1.8rem]">Programme structure</h2>
+          <p className="mt-4">
+            The programme has {curriculum.length} semesters and {topicCount} topics. The four hotel departments are taught in both
+            semesters, and Semester 2 adds four supporting subjects.
+          </p>
           <div className="mt-5 overflow-x-auto">
-            <table className="data-table min-w-[560px]">
+            <table className="data-table">
               <thead>
-                <tr><th scope="col">Year</th><th scope="col">Semesters</th><th scope="col">What it covers</th></tr>
+                <tr>
+                  <th scope="col">Topic</th>
+                  {curriculum.map((sem) => <th key={sem.semester} scope="col" className="w-[24%] text-center">{sem.semester}</th>)}
+                </tr>
               </thead>
-              <tbody>
-                <tr><td>1</td><td>I, II</td><td>Kitchen, service, front office and housekeeping basics. Food safety, computers, English and French.</td></tr>
-                <tr><td>2</td><td>III, IV</td><td>Quantity cooking, bar, banquets, PMS software, accounting and marketing. Pre-training workshop at the end of Semester IV.</td></tr>
-                <tr><td>3</td><td>V, VI</td><td>22 weeks of industrial training (Semester V), then HR, law, F&amp;B and accommodation management, and the first elective.</td></tr>
-                <tr><td>4</td><td>VII, VIII</td><td>Revenue, events, finance, strategy, entrepreneurship, the training hotel capstone and the dissertation.</td></tr>
-              </tbody>
+              {structure.map((group) => (
+                <tbody key={group.title}>
+                  <tr><th scope="rowgroup" colSpan={curriculum.length + 1} className="bg-ivory/60 text-[14px] font-semibold text-gold-deep">{group.title}</th></tr>
+                  {group.topics.map((title) => (
+                    <tr key={title}>
+                      <th scope="row" className="font-normal">{title}</th>
+                      {curriculum.map((sem) => (
+                        <td key={sem.semester} className="text-center">
+                          {sem.topics.some((t) => t.title === title)
+                            ? <><Check className="inline h-5 w-5 text-gold-deep" aria-hidden /><span className="sr-only">Yes</span></>
+                            : <><span className="text-muted" aria-hidden>–</span><span className="sr-only">No</span></>}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+              <tfoot>
+                <tr>
+                  <th scope="row" className="font-semibold text-navy">Total topics</th>
+                  {curriculum.map((sem) => <td key={sem.semester} className="text-center font-semibold text-navy">{sem.topics.length}</td>)}
+                </tr>
+              </tfoot>
             </table>
           </div>
-        </section>
-
-        <section id="specialisations" className="mt-14 scroll-mt-24">
-          <h2 className="text-[1.8rem]">Specialisations</h2>
-          <p className="mt-4">
-            At the end of the third year, students choose one area to specialise in. The choice decides the two practical electives
-            in Semesters VI and VII and usually the dissertation topic. Most students choose after their industrial training, once
-            they have seen the departments from the inside.
-          </p>
-          <ul className="mt-6 space-y-5">
-            {specialisations.map((s) => (
-              <li key={s.title} className="group grid gap-4 border-b border-line pb-5 sm:grid-cols-[160px_1fr]">
-                <div className="img-zoom"><img src={`/images/${s.image}.jpg`} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover sm:w-40" /></div>
-                <div>
-                  <h3 className="text-[1.25rem]">{s.title}</h3>
-                  <p className="mt-1.5 text-[16px] text-muted">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="curriculum" className="mt-14 scroll-mt-24">
@@ -126,26 +137,18 @@ export default function Programme() {
           />
         </section>
 
-        <section id="training" className="mt-14 scroll-mt-24">
-          <h2 className="text-[1.8rem]">Practical training</h2>
+        <section id="learning" className="mt-14 scroll-mt-24">
+          <h2 className="text-[1.8rem]">Learning online</h2>
           <figure className="mt-5">
-            <div className="img-zoom"><img src="/images/cooking-class.jpg" alt="Students at individual stations in the basic training kitchen" loading="lazy" className="aspect-[16/9] w-full object-cover" /></div>
-            <figcaption className="mt-2 text-[14px] text-muted">A first-year practical in the basic training kitchen.</figcaption>
+            <div className="img-zoom"><img src="/images/students-laptop.jpg" alt="Students working together on a laptop" loading="lazy" className="aspect-[16/9] w-full object-cover" /></div>
           </figure>
-          <p className="mt-6">Practical classes are timetabled in three-hour blocks. A typical first-year week includes:</p>
-          <ul className="bullets">
-            <li>two kitchen practicals (one cooking, one larder or bakery),</li>
-            <li>one restaurant service practical, with table laying, order taking and clearing,</li>
-            <li>one housekeeping practical in the training rooms,</li>
-            <li>one front office session on the reception counter and the PMS software.</li>
-          </ul>
-          <p className="mt-4">
-            From the second year, students also work the Thursday lunch service and take turns staffing the student café. Uniform
-            and grooming are checked at the start of every practical, as they would be on a hotel shift.
+          <p className="mt-6">
+            You study the programme online, from wherever you live. That leaves room to work in a hotel, restaurant or café at the
+            same time, so you can earn while you study and practise what you learn.
           </p>
           <p>
-            In Semester V, students go out on <Link to="/placements#training">industrial training</Link> for 22 weeks and keep a
-            logbook signed by each department head.
+            Hospitality is a practical subject. Work experience and <Link to="/placements#training">industrial training</Link> are
+            where the skills from your topics become second nature.
           </p>
         </section>
 
@@ -184,8 +187,7 @@ export default function Programme() {
         <section id="fees" className="mt-14 scroll-mt-24">
           <h2 className="text-[1.8rem]">Fees and how to apply</h2>
           <p className="mt-4">
-            The fee structure for {university.admissionsYear} is published with the admission notification. In addition to tuition,
-            students buy their own uniforms and a basic knife kit in the first week.
+            The fee structure for {university.admissionsYear} is published with the admission notification.
           </p>
           <p className="note mt-5">Applications for {university.admissionsYear} close on {university.applicationsClose}.</p>
           <div className="mt-6 flex flex-wrap gap-3">

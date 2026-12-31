@@ -2,18 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, CalendarDays, FileText, MapPin, Pause, Play } from 'lucide-react'
-import { events, heroSlides, notices, otherProgrammes, programme, testimonials, university } from '../data/site'
+import { events, goals, heroSlides, notices, otherProgrammes, programme, testimonials, university } from '../data/site'
 import { useSeo } from '../lib/useSeo'
 import Reveal from '../components/Reveal'
 import Counter from '../components/Counter'
 
 const reasons = [
-  { title: 'A real restaurant, not a classroom', text: 'Our training restaurant seats 48 and serves paying guests every Thursday in term. Students cook, serve and close the bills themselves.' },
-  { title: 'Small kitchen batches', text: 'Practicals run in batches of 20 or fewer, so the chef can actually watch what you are doing.' },
-  { title: 'Teachers who have worked in hotels', text: 'Most of the practical faculty spent years in hotel kitchens, front offices and banquets before they started teaching.' },
-  { title: '22 weeks inside a hotel', text: 'Every student spends Semester V on industrial training, rotating through all four core departments.' },
-  { title: 'French from the second semester', text: 'Two semesters of French, taught by a language teacher, because menus and guests often require it.' },
-  { title: 'A placement cell that starts early', text: 'Grooming sessions, CV clinics and mock interviews begin in the second year, not the month before campus drives.' },
+  { title: 'Study from anywhere', text: 'The programme is online, so you don’t have to move, commute or pay for a hostel.' },
+  { title: 'Room for a job', text: 'Online study makes it easier to work alongside your course, in hospitality or anything else.' },
+  { title: 'All four departments, twice', text: 'Food production, food and beverage service, front office and housekeeping are taught in both semesters.' },
+  { title: 'Teachers who have worked in hotels', text: 'Learn from people who spent years in hotel kitchens, front offices and banquets before they started teaching.' },
+  { title: 'More than practical skills', text: 'Semester 2 adds Communicative English, Personality Development, Building Management, and Stores & Stock Management.' },
+  { title: 'Career support', text: 'Grooming advice, CV clinics and mock interviews are part of the programme, not an afterthought.' },
 ]
 
 const careers = [
@@ -77,8 +77,7 @@ export default function Home() {
                 ))}
               </h1>
               <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.65 }} className="mt-5 text-[18px] leading-relaxed text-white/85">
-                A four-year degree in hotel management, taught in working kitchens, a public restaurant and a training hotel floor,
-                with a full semester spent inside a hotel.
+                Learn hotel management online in two semesters. Study from anywhere, and earn while you study.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.8 }} className="mt-7 flex flex-wrap gap-3">
                 <Link to="/hotel-management" className="btn-gold">About the programme</Link>
@@ -88,10 +87,7 @@ export default function Home() {
               </motion.div>
             </div>
           </motion.div>
-          <div className="absolute bottom-0 right-0 flex items-center gap-3 bg-navy/80 px-4 py-2 text-[13px] text-white/80">
-            <AnimatePresence mode="wait">
-              <motion.span key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="hidden sm:inline">{heroSlides[i].caption}</motion.span>
-            </AnimatePresence>
+          <div className="absolute bottom-0 right-0 bg-navy/80 p-2 text-white/80">
             <button type="button" onClick={() => setPaused((p) => !p)} className="flex h-7 w-7 items-center justify-center border border-white/30 hover:bg-white/10" aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
               {paused ? <Play className="h-3.5 w-3.5" aria-hidden /> : <Pause className="h-3.5 w-3.5" aria-hidden />}
             </button>
@@ -105,7 +101,7 @@ export default function Home() {
           {[
             { to: '/admissions', title: 'Apply for 2027–28', sub: `Closes ${university.applicationsClose}` },
             { to: '/admissions#enquiry', title: 'Request a prospectus', sub: 'Sent by email within two working days' },
-            { to: '/contact', title: 'Visit the campus', sub: 'Open day on 17 January' },
+            { to: '/contact', title: 'Join the online open day', sub: '17 January, 10.00 am' },
             { to: '/admissions#faq', title: 'Fees & scholarships', sub: 'Read the admissions FAQs' },
           ].map((q, idx) => (
             <li key={q.title} className={`border-line ${idx % 2 ? 'border-l' : ''} ${idx > 1 ? 'border-t lg:border-t-0' : ''} ${idx === 2 ? 'lg:border-l' : ''}`}>
@@ -125,18 +121,18 @@ export default function Home() {
         <Reveal className="prose-uni">
           <h2 className="text-[1.9rem]">Welcome to the School</h2>
           <p className="mt-4 text-[18px] leading-relaxed">
-            The {university.school} is the part of {university.name} that trains people for hotels, restaurants, cruise ships and
-            event companies. We are a fairly small school. Each BHM batch is about the size of two kitchen practical groups, so the
-            teaching staff know every student by name, and usually by their knife skills too.
+            {university.name} is an online school for people who want to work in hotels, restaurants, resorts, cruise ships and
+            events. You study from wherever you live, and you don’t have to stop working to do it.
           </p>
           <p>
-            The degree runs for four years. The first two are mostly practical: you will spend more hours in the kitchens, the
-            restaurant and the front office lab than in lecture rooms. The third year starts with 22 weeks of industrial training in
-            a hotel, and the final year moves on to management, finance and a dissertation.
+            The programme runs for two semesters. Semester 1 covers food production, food and beverage service, front office and
+            housekeeping. Semester 2 takes all four further and adds English, personality development, building management and
+            stores management.
           </p>
           <p>
-            If you are thinking of applying, the best way to judge us is to come and see the place on a working day. The open day on
-            17 January is a good time, or you can <Link to="/contact">arrange a visit</Link> with the admissions office.
+            If you are thinking of applying, join the online open day on 17 January, or{' '}
+            <Link to="/contact">send your questions</Link> to the admissions office. You can also read more{' '}
+            <Link to="/about">about {university.name}</Link>.
           </p>
           <p className="mt-6 text-[15px] text-muted">
             <span className="font-semibold text-navy">Prof. [Name]</span>, Dean, {university.shortSchool}
@@ -188,8 +184,8 @@ export default function Home() {
                   <th scope="row" className="font-semibold">
                     <Link to="/hotel-management" className="text-link">{programme.name} ({programme.abbr})</Link>
                   </th>
-                  <td>UG (Honours)</td>
-                  <td>4 years</td>
+                  <td>UG</td>
+                  <td>{programme.duration}</td>
                   <td>10+2, any stream</td>
                 </tr>
                 {otherProgrammes.map((p) => (
@@ -207,28 +203,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Feature: Thursday lunch */}
-      <section className="wrap grid items-start gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20" aria-labelledby="thursday-title">
+      {/* Feature: goals */}
+      <section className="wrap grid items-start gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20" aria-labelledby="goals-title">
         <Reveal as="figure">
-          <div className="img-zoom"><img src="/images/restaurant-interior.jpg" alt="The training restaurant set up for lunch service" loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
-          <figcaption className="mt-2 text-[14px] text-muted">The training restaurant on the ground floor of Block C.</figcaption>
+          <div className="img-zoom"><img src="/images/students-laptop.jpg" alt="Students working together on a laptop" loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
         </Reveal>
         <Reveal delay={0.12} className="prose-uni">
-          <p className="label">Inside the school</p>
-          <h2 id="thursday-title" className="mt-2 text-[1.9rem]">Thursday lunch</h2>
-          <p className="mt-4">
-            Every Thursday during term, the training restaurant opens to guests: staff from across the university, parents, and
-            anyone else who books a table. Second-year students cook the menu, third-years run the floor, and a first-year batch
-            shadows them.
-          </p>
-          <p>
-            It is the part of the week students talk about most. Things go wrong. A table waits too long, a sauce splits. The
-            debrief afterwards, with the chef and the restaurant instructor, is where a lot of the real learning happens.
-          </p>
-          <p>
-            Tables are booked through the front office lab on <a href={`tel:${university.phone.replace(/\s/g, '')}`}>{university.phone}</a>.
-          </p>
-          <p className="mt-6"><Link to="/campus" className="btn-secondary">See the training facilities</Link></p>
+          <p className="label">Our goals</p>
+          <h2 id="goals-title" className="mt-2 text-[1.9rem]">Start your career before you graduate</h2>
+          <dl className="mt-5 space-y-5">
+            {goals.map((g) => (
+              <div key={g.title}>
+                <dt className="font-semibold text-navy">{g.title}</dt>
+                <dd className="mt-1 text-[16px] text-muted">{g.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6"><Link to="/about#goals" className="btn-secondary">More about our goals</Link></p>
         </Reveal>
       </section>
 
@@ -247,19 +238,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Facilities strip */}
-      <section className="bg-navy py-14 text-white lg:py-16" aria-labelledby="facilities-title">
+      {/* Departments strip */}
+      <section className="bg-navy py-14 text-white lg:py-16" aria-labelledby="study-title">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="facilities-title" className="text-[1.9rem] text-white">Training facilities</h2>
-            <Link to="/campus" className="text-[15px] text-gold underline underline-offset-4 hover:text-white">Photo gallery</Link>
+            <h2 id="study-title" className="text-[1.9rem] text-white">What you will study</h2>
+            <Link to="/hotel-management#curriculum" className="text-[15px] text-gold underline underline-offset-4 hover:text-white">Full curriculum</Link>
           </div>
           <dl className="mt-8 grid grid-cols-2 border-y border-white/15 md:grid-cols-4">
             {[
-              ['48', 'covers in the training restaurant'],
-              ['20', 'students at most in a kitchen batch'],
-              ['22 weeks', 'of industrial training in a hotel'],
-              ['6', 'furnished housekeeping training rooms'],
+              ['100%', 'online, from wherever you live'],
+              ['2', 'semesters'],
+              ['12', 'topics in total'],
+              ['4', 'hotel departments covered'],
             ].map(([v, l], idx) => (
               <div key={l} className={`py-5 ${idx % 2 ? 'pl-5' : 'pr-5'} md:px-5 ${idx ? 'md:border-l md:border-white/15' : 'md:pl-0'} ${idx > 1 ? 'border-t border-white/15 md:border-t-0' : ''}`}>
                 <dd className="font-serif text-[2.2rem] leading-none text-gold"><Counter value={v} /></dd>
@@ -269,13 +260,13 @@ export default function Home() {
           </dl>
           <ul className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">
             {[
-              ['kitchen-pass', 'Three training kitchens', 'Basic, quantity and advanced, plus a bakery'],
-              ['restaurant-set', 'Restaurant and bar', '48 covers, open to guests on Thursdays'],
-              ['lobby-lounge', 'Front office lab', 'Reception counter with hotel PMS software'],
-              ['room-classic', 'Six training rooms', 'For housekeeping and room inspection'],
+              ['kitchen-pass', 'Food Production', 'How a professional kitchen works'],
+              ['restaurant-set', 'Food & Beverage Service', 'Looking after guests at the table'],
+              ['lobby-lounge', 'Front Office', 'Reception, reservations and guest care'],
+              ['room-classic', 'Housekeeping', 'Rooms, linen and hotel standards'],
             ].map(([img, t, d], idx) => (
               <Reveal as="li" key={t} delay={idx * 0.08} className="group">
-                <Link to="/campus" className="img-zoom block" tabIndex={-1} aria-hidden>
+                <Link to="/hotel-management#curriculum" className="img-zoom block" tabIndex={-1} aria-hidden>
                   <img src={`/images/${img}.jpg`} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 </Link>
                 <p className="mt-3 font-semibold">{t}</p>
@@ -291,7 +282,7 @@ export default function Home() {
         <Reveal className="prose-uni">
           <h2 className="text-[1.9rem]">Where graduates work</h2>
           <p className="mt-4">
-            Most BHM graduates start in hotel operations, often in the department where they did best during training. Others go to
+            Most BHM graduates start in hotel operations, often in the department they enjoyed most. Others go to
             sea with cruise lines, into airline catering, events or restaurant groups. A few each year start something of their own.
           </p>
           <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">

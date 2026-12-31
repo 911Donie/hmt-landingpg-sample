@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { MapPin } from 'lucide-react'
 import PageBanner from '../components/PageBanner'
 import EnquiryForm from '../components/EnquiryForm'
 import SocialIcons from '../components/SocialIcons'
@@ -8,8 +7,8 @@ import { useSeo } from '../lib/useSeo'
 import Reveal from '../components/Reveal'
 
 const offices = [
-  { name: 'Admissions office', phone: university.admissionsPhone, email: university.admissionsEmail, note: 'Applications, eligibility, fees, campus visits' },
-  { name: 'School office', phone: university.phone, email: university.email, note: 'Current students, certificates, restaurant bookings' },
+  { name: 'Admissions office', phone: university.admissionsPhone, email: university.admissionsEmail, note: 'Applications, eligibility, fees, online open day' },
+  { name: 'School office', phone: university.phone, email: university.email, note: 'Current students, certificates, log in help' },
   { name: 'Placement cell', phone: university.phone, email: university.placementsEmail, note: 'Recruiters, industrial training, alumni' },
 ]
 
@@ -28,13 +27,6 @@ export default function Contact() {
             {university.address.map((l) => <span key={l} className="block">{l}</span>)}
           </address>
           <p className="mt-3 text-[15px] text-muted">Office hours: {university.hours}</p>
-
-          <div id="map" className="relative mt-6 flex aspect-[16/10] items-center justify-center border border-line bg-sand text-center text-muted">
-            <div>
-              <MapPin className="mx-auto h-7 w-7 text-gold-deep" aria-hidden />
-              <p className="mt-2 text-[15px]">Campus map will be embedded here.</p>
-            </div>
-          </div>
 
           <h2 className="mt-10 text-[1.8rem]">Offices</h2>
           <table className="data-table mt-4">

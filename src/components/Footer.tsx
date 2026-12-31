@@ -8,6 +8,7 @@ const cols = [
     title: 'The school',
     links: [
       ['About the school', '/about'],
+      ['Our goals', '/about#goals'],
       ['Vision and mission', '/about#vision'],
       ['Dean’s message', '/about#dean'],
       ['Faculty', '/about#faculty'],
@@ -20,7 +21,7 @@ const cols = [
       ['Bachelor of Hotel Management', '/hotel-management'],
       ['Curriculum', '/hotel-management#curriculum'],
       ['Programme outcomes', '/hotel-management#outcomes'],
-      ['Training labs', '/campus'],
+      ['Learning online', '/hotel-management#learning'],
       ['Industrial training', '/placements#training'],
     ],
   },

@@ -37,7 +37,7 @@ export default function Admissions() {
           <ul className="bullets">
             <li>Students from any stream (science, commerce, arts or vocational) may apply.</li>
             <li>{programme.ageLimit}.</li>
-            <li>Applicants must be medically fit to work in kitchens and on their feet for long periods.</li>
+            <li>You can apply from anywhere: the programme is taught online. Hotel jobs and training often mean long periods on your feet.</li>
           </ul>
         </section>
 
@@ -58,7 +58,7 @@ export default function Admissions() {
             <li>Pay the application fee online. You will receive a receipt by email.</li>
             <li>Download your admit card for the aptitude test and interview.</li>
             <li>If selected, accept the offer and pay the first-term fee by the date given in your offer letter.</li>
-            <li>Bring original documents for verification during induction week.</li>
+            <li>Keep your original documents ready for verification during online induction week.</li>
           </ol>
         </section>
 
