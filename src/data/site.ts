@@ -2,15 +2,14 @@
  * SITE CONTENT
  * Edit this file to update the website.
  *
- * "Ardenmoor University" is a placeholder name. Dates, notices, people and
- * figures below are sample content for a fictional institution. Replace them
+ * Dates, notices, people and figures below are sample content. Replace them
  * with the university's verified information before the site goes live.
  * Anything that must never be guessed (accreditations, address, phone numbers)
  * is left in [square brackets].
  */
 
 export const university = {
-  name: 'Ardenmoor University',
+  name: 'UStudy',
   school: 'School of Hotel Management & Hospitality Administration',
   shortSchool: 'School of Hotel Management',
   established: '[year]',
@@ -41,7 +40,6 @@ export const nav: NavItem[] = [
     label: 'Academics',
     to: '/hotel-management',
     children: [
-      { label: 'Bachelor of Hotel Management', to: '/hotel-management' },
       { label: 'Curriculum & syllabus', to: '/hotel-management#curriculum' },
       { label: 'Specialisations', to: '/hotel-management#specialisations' },
       { label: 'Faculty', to: '/about#faculty' },
@@ -80,107 +78,28 @@ export const specialisations = [
   { title: 'Events', image: 'banquet-table', text: 'Planning, costing and running conferences and weddings. Students run the school’s annual food festival as their project.' },
 ]
 
-export type Subject = { code: string; title: string; type: 'Theory' | 'Practical' | 'Project' | 'Training'; credits: number }
-
-export const curriculum: { semester: string; theme: string; image: string; subjects: Subject[] }[] = [
+/** Thumbnails live in public/images/curriculum/. */
+export const curriculum: { semester: string; topics: { title: string; image: string }[] }[] = [
   {
-    semester: 'Semester I',
-    theme: 'Foundation',
-    image: '/images/cooking-class.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM101', title: 'Introduction to Hospitality', type: 'Theory', credits: 3 },
-      { code: 'BHM102', title: 'Food Production I', type: 'Practical', credits: 4 },
-      { code: 'BHM103', title: 'Food & Beverage Service I', type: 'Practical', credits: 3 },
-      { code: 'BHM104', title: 'Front Office I', type: 'Theory', credits: 3 },
-      { code: 'BHM105', title: 'Housekeeping Operations I', type: 'Practical', credits: 3 },
-      { code: 'BHM106', title: 'Communication Skills in English', type: 'Theory', credits: 3 },
+    semester: 'Semester 1',
+    topics: [
+      { title: 'Food Production', image: 's1-food-production' },
+      { title: 'Food & Beverage Service', image: 's1-food-beverage-service' },
+      { title: 'Front Office', image: 's1-front-office' },
+      { title: 'Housekeeping', image: 's1-housekeeping' },
     ],
   },
   {
-    semester: 'Semester II',
-    theme: 'Foundation',
-    image: '/images/restaurant-set.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM201', title: 'Food Production II', type: 'Practical', credits: 4 },
-      { code: 'BHM202', title: 'Food & Beverage Service II', type: 'Practical', credits: 3 },
-      { code: 'BHM203', title: 'Front Office Management', type: 'Theory', credits: 3 },
-      { code: 'BHM204', title: 'Food Safety, Hygiene & Nutrition', type: 'Theory', credits: 3 },
-      { code: 'BHM205', title: 'Computer Applications in Hotels', type: 'Practical', credits: 2 },
-      { code: 'BHM206', title: 'French I', type: 'Theory', credits: 2 },
-    ],
-  },
-  {
-    semester: 'Semester III',
-    theme: 'Operations',
-    image: '/images/kitchen-pass.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM301', title: 'Quantity Food Production', type: 'Practical', credits: 4 },
-      { code: 'BHM302', title: 'Beverage Studies & Bar Operations', type: 'Practical', credits: 3 },
-      { code: 'BHM303', title: 'Housekeeping Operations II', type: 'Practical', credits: 3 },
-      { code: 'BHM304', title: 'Hospitality Accounting', type: 'Theory', credits: 3 },
-      { code: 'BHM305', title: 'Tourism Studies', type: 'Theory', credits: 2 },
-      { code: 'BHM306', title: 'French II', type: 'Theory', credits: 2 },
-    ],
-  },
-  {
-    semester: 'Semester IV',
-    theme: 'Operations',
-    image: '/images/room-classic.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM401', title: 'Advanced Food Production & Bakery', type: 'Practical', credits: 4 },
-      { code: 'BHM402', title: 'Banquet & Specialised Service', type: 'Practical', credits: 3 },
-      { code: 'BHM403', title: 'Front Office Systems (PMS)', type: 'Practical', credits: 2 },
-      { code: 'BHM404', title: 'Hotel Marketing', type: 'Theory', credits: 3 },
-      { code: 'BHM405', title: 'Facility Planning & Maintenance', type: 'Theory', credits: 3 },
-      { code: 'BHM406', title: 'Pre-training Workshop', type: 'Project', credits: 1 },
-    ],
-  },
-  {
-    semester: 'Semester V',
-    theme: 'Industrial training',
-    image: '/images/hotel-exterior.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM501', title: 'Industrial Training (22 weeks)', type: 'Training', credits: 16 },
-      { code: 'BHM502', title: 'Training Logbook & Report', type: 'Project', credits: 4 },
-      { code: 'BHM503', title: 'Viva Voce', type: 'Project', credits: 2 },
-    ],
-  },
-  {
-    semester: 'Semester VI',
-    theme: 'Management',
-    image: '/images/team-meeting.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM601', title: 'Human Resource Management', type: 'Theory', credits: 3 },
-      { code: 'BHM602', title: 'Hospitality Law', type: 'Theory', credits: 3 },
-      { code: 'BHM603', title: 'Food & Beverage Management', type: 'Theory', credits: 3 },
-      { code: 'BHM604', title: 'Accommodation Management', type: 'Theory', credits: 3 },
-      { code: 'BHM605', title: 'Research Methodology', type: 'Theory', credits: 2 },
-      { code: 'BHM606', title: 'Specialisation Elective I', type: 'Practical', credits: 4 },
-    ],
-  },
-  {
-    semester: 'Semester VII',
-    theme: 'Specialisation',
-    image: '/images/chef-plating.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM701', title: 'Revenue Management', type: 'Theory', credits: 3 },
-      { code: 'BHM702', title: 'Event Planning & Management', type: 'Theory', credits: 3 },
-      { code: 'BHM703', title: 'Financial Management for Hotels', type: 'Theory', credits: 3 },
-      { code: 'BHM704', title: 'Sustainability in Hospitality', type: 'Theory', credits: 2 },
-      { code: 'BHM705', title: 'Specialisation Elective II', type: 'Practical', credits: 4 },
-      { code: 'BHM706', title: 'Dissertation, Part 1', type: 'Project', credits: 3 },
-    ],
-  },
-  {
-    semester: 'Semester VIII',
-    theme: 'Capstone',
-    image: '/images/students-laptop.jpg', // stock photo, replace later
-    subjects: [
-      { code: 'BHM801', title: 'Strategic Hospitality Management', type: 'Theory', credits: 3 },
-      { code: 'BHM802', title: 'Entrepreneurship', type: 'Theory', credits: 3 },
-      { code: 'BHM803', title: 'Leadership & Organisational Behaviour', type: 'Theory', credits: 3 },
-      { code: 'BHM804', title: 'Training Hotel Capstone', type: 'Practical', credits: 4 },
-      { code: 'BHM805', title: 'Dissertation, Part 2', type: 'Project', credits: 5 },
+    semester: 'Semester 2',
+    topics: [
+      { title: 'Food Production', image: 's2-food-production' },
+      { title: 'Food & Beverage Service', image: 's2-food-beverage-service' },
+      { title: 'Front Office', image: 's2-front-office' },
+      { title: 'Housekeeping', image: 's2-housekeeping' },
+      { title: 'Communicative English', image: 's2-communicative-english' },
+      { title: 'Personality Development', image: 's2-personality-development' },
+      { title: 'Building Management', image: 's2-building-management' },
+      { title: 'Stores & Stock Management', image: 's2-stores-stock-management' },
     ],
   },
 ]
@@ -207,13 +126,13 @@ export const notices = [
   { date: '12 Dec 2026', title: 'Semester III practical examination timetable', to: '/hotel-management#curriculum' },
   { date: '05 Dec 2026', title: 'Industrial training allotment list, Semester V (2027 batch)', to: '/placements#training' },
   { date: '28 Nov 2026', title: 'Winter break: the school office stays open on Saturdays', to: '/contact' },
-  { date: '20 Nov 2026', title: 'Call for volunteers: Ardenmoor Food Festival 2027', to: '/campus' },
+  { date: '20 Nov 2026', title: 'Call for volunteers: UStudy Food Festival 2027', to: '/campus' },
 ]
 
 export const events = [
   { day: '17', month: 'Jan', year: '2027', title: 'Open day for applicants and parents', place: 'Block C, 10.00 am', text: 'Tour the kitchens and training rooms, sit in on a practical, and meet the admissions team.' },
   { day: '06', month: 'Feb', year: '2027', title: 'Guest lecture: running a 300-room hotel', place: 'Seminar Hall 2, 2.30 pm', text: 'A talk by a visiting general manager, followed by questions from final-year students.' },
-  { day: '12', month: 'Mar', year: '2027', title: 'Ardenmoor Food Festival', place: 'Main lawn, 12.00 – 9.00 pm', text: 'Organised by the third-year events class. Open to the public.' },
+  { day: '12', month: 'Mar', year: '2027', title: 'UStudy Food Festival', place: 'Main lawn, 12.00 – 9.00 pm', text: 'Organised by the third-year events class. Open to the public.' },
 ]
 
 export const testimonials = [
