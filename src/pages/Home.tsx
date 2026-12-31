@@ -235,7 +235,7 @@ export default function Home() {
       {/* Why study here */}
       <section className="border-t border-line py-14 lg:py-20" aria-labelledby="why-title">
         <div className="wrap">
-          <Reveal><h2 id="why-title" className="text-[1.9rem]">Why students choose Ardenmoor</h2></Reveal>
+          <Reveal><h2 id="why-title" className="text-[1.9rem]">Why students choose {university.name}</h2></Reveal>
           <dl className="mt-8 grid gap-x-12 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r, idx) => (
               <Reveal key={r.title} delay={(idx % 3) * 0.08} className="border-t-2 border-gold pt-4">

@@ -52,7 +52,7 @@ export default function Placements() {
         <section id="training" className="mt-14 scroll-mt-24">
           <h2 className="text-[1.8rem]">Industrial training</h2>
           <p className="mt-4">
-            Industrial training (BHM501) is compulsory. Students spend 22 weeks in a hotel in Semester V, rotating through the
+            Industrial training is compulsory. Students spend 22 weeks in a hotel in Semester V, rotating through the
             kitchen, food and beverage service, front office and housekeeping.
           </p>
           <div className="mt-5 overflow-x-auto">

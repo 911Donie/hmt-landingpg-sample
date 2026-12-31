@@ -16,8 +16,6 @@ const sections = [
   { id: 'fees', label: 'Fees & how to apply' },
 ]
 
-const typeLabel: Record<string, string> = { Theory: 'T', Practical: 'P', Project: 'Pr', Training: 'IT' }
-
 export default function Programme() {
   useSeo('Bachelor of Hotel Management (BHM)', `${programme.name} at ${university.name}: four years, eight semesters, 22 weeks of industrial training. Curriculum, specialisations, eligibility and careers.`)
 
@@ -103,41 +101,26 @@ export default function Programme() {
         <section id="curriculum" className="mt-14 scroll-mt-24">
           <h2 className="text-[1.8rem]">Curriculum</h2>
           <p className="mt-4">
-            Subjects for each semester are listed below. Click a semester to see its subjects. The full syllabus, with unit-wise
+            Topics for each semester are listed below. Click a semester to see its topics. The full syllabus, with unit-wise
             content and reading lists, is given to students at the start of each semester and can be requested from the{' '}
             <Link to="/contact">school office</Link>.
           </p>
-          <p className="mt-3 text-[14px] text-muted">T = theory, P = practical, Pr = project, IT = industrial training. Course codes and credits are indicative.</p>
           <Accordion
             defaultOpen={0}
             items={curriculum.map((sem) => ({
-              title: (
-                <span className="flex items-center gap-4">
-                  <span className="img-zoom block h-12 w-16 shrink-0 overflow-hidden rounded-sm bg-sand sm:h-14 sm:w-20">
-                    <img src={sem.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                  </span>
-                  <span>{sem.semester}: {sem.theme}</span>
-                </span>
-              ),
-              meta: `${sem.subjects.reduce((n, s) => n + s.credits, 0)} credits`,
+              title: sem.semester,
+              meta: `${sem.topics.length} topics`,
               content: (
-                <div className="overflow-x-auto">
-                  <table className="data-table min-w-[480px]">
-                    <thead>
-                      <tr><th scope="col" className="w-24">Code</th><th scope="col">Subject</th><th scope="col" className="w-16">Type</th><th scope="col" className="w-20 text-right">Credits</th></tr>
-                    </thead>
-                    <tbody>
-                      {sem.subjects.map((s) => (
-                        <tr key={s.code}>
-                          <td className="text-muted">{s.code}</td>
-                          <td>{s.title}</td>
-                          <td title={s.type}>{typeLabel[s.type]}</td>
-                          <td className="text-right">{s.credits}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <ul className="grid gap-5 pt-2 sm:grid-cols-2">
+                  {sem.topics.map((t) => (
+                    <li key={t.title} className="group border border-line bg-white">
+                      <div className="img-zoom bg-sand">
+                        <img src={`/images/curriculum/${t.image}.jpg`} alt="" width={1120} height={630} loading="lazy" decoding="async" className="aspect-video h-auto w-full object-cover" />
+                      </div>
+                      <p className="px-4 py-3 font-semibold text-navy">{t.title}</p>
+                    </li>
+                  ))}
+                </ul>
               ),
             }))}
           />
