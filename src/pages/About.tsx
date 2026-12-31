@@ -1,49 +1,90 @@
 import { Link } from 'react-router-dom'
 import PageBanner from '../components/PageBanner'
 import InnerLayout from '../components/InnerLayout'
-import { faculty, leadership, university } from '../data/site'
+import { faculty, goals, leadership, university } from '../data/site'
 import { useSeo } from '../lib/useSeo'
 
 const sections = [
-  { id: 'school', label: 'About the school' },
+  { id: 'school', label: 'About UStudy' },
+  { id: 'goals', label: 'Our goals' },
+  { id: 'online', label: 'How online learning works' },
+  { id: 'career', label: 'Your hotel career' },
   { id: 'vision', label: 'Vision and mission' },
-  { id: 'approach', label: 'How we teach' },
   { id: 'dean', label: 'Dean’s message' },
   { id: 'leadership', label: 'University leadership' },
   { id: 'faculty', label: 'Faculty' },
-  { id: 'infrastructure', label: 'Infrastructure' },
   { id: 'approvals', label: 'Approvals & accreditation' },
 ]
 
 export default function About() {
-  useSeo('About the School', `About the ${university.school} at ${university.name}: vision, mission, teaching approach, leadership, faculty and facilities.`)
+  useSeo('About', `${university.name} is an online school for hotel management. Study from anywhere, earn while you study and prepare for a career in hotels.`)
 
   return (
     <>
-      <PageBanner title="About the School" image="campus" alt={`The main academic building of ${university.name}`} crumb="About" />
+      <PageBanner title={`About ${university.name}`} image="students-laptop" alt="Students working together on a laptop" crumb="About">
+        <p className="mt-2 text-white/85">An online school for hotel management</p>
+      </PageBanner>
 
       <InnerLayout sections={sections}>
         <section id="school" className="scroll-mt-24">
-          <h2 className="text-[1.8rem]">About the school</h2>
+          <h2 className="text-[1.8rem]">About {university.name}</h2>
           <p className="mt-4 text-[18px] leading-relaxed">
-            The {university.school} was set up in {university.established} as one of the professional schools of {university.name}.
-            It occupies Block C on the main campus, a building designed around its kitchens rather than its classrooms.
+            {university.name} is an online school for people who want to work in hotels and hospitality. You study from wherever you
+            live, without moving to another city or putting your working life on hold.
           </p>
           <p>
-            The school runs the Bachelor of Hotel Management along with a small number of diploma and postgraduate programmes. It has
-            its own training restaurant, bar, front office lab and housekeeping rooms, and a placement cell that works only with
-            hospitality employers.
+            Our hotel management programme covers the departments every hotel depends on: food production, food and beverage
+            service, front office and housekeeping. It also builds the English, confidence and organisation that employers look for.
           </p>
           <p>
-            Alongside teaching, the school runs short courses for working professionals, hosts an annual food festival that is open
-            to the public, and takes on consultancy work for local hotels and caterers.
+            It suits school leavers starting out, people already working in hospitality who want to move up, and anyone who needs
+            study to fit around a job or family.
           </p>
         </section>
 
-        <figure className="mt-10">
-          <div className="img-zoom"><img src="/images/library.jpg" alt="The reading room of the university library" loading="lazy" className="aspect-[16/7] w-full object-cover" /></div>
-          <figcaption className="mt-2 text-[14px] text-muted">The university library. The hospitality and culinary collection is on the first floor.</figcaption>
-        </figure>
+        <section id="goals" className="mt-14 scroll-mt-24">
+          <h2 className="text-[1.8rem]">Our goals</h2>
+          <p className="mt-4">Hospitality is a field where you can start working early and learn as you go. Our goals are built around that.</p>
+          <dl className="mt-6 space-y-6">
+            {goals.map((g) => (
+              <div key={g.title} className="border-l-[3px] border-gold pl-5">
+                <dt className="font-serif text-[1.3rem] text-navy">{g.title}</dt>
+                <dd className="mt-1.5 text-muted">{g.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-[14px] text-muted">What you earn, and when, depends on the work you find and the hours you choose. We help you prepare, but we can’t promise a job or an income.</p>
+        </section>
+
+        <section id="online" className="mt-14 scroll-mt-24">
+          <h2 className="text-[1.8rem]">How online learning works</h2>
+          <p className="mt-4">
+            The programme is split into two semesters and 12 topics, so you always know what you are working on and what comes next.
+            Studying online means:
+          </p>
+          <ul className="bullets">
+            <li><strong>No relocation.</strong> You don’t need to move, commute or pay for a hostel.</li>
+            <li><strong>Room for work.</strong> It is easier to keep a job, or take one, alongside your studies.</li>
+            <li><strong>Learning you can use.</strong> If you already work in hospitality, you can try out new skills on your next shift.</li>
+            <li><strong>Access from anywhere.</strong> All you need is a computer, tablet or phone and a reliable internet connection.</li>
+          </ul>
+        </section>
+
+        <section id="career" className="mt-14 scroll-mt-24">
+          <h2 className="text-[1.8rem]">Your hotel career</h2>
+          <p className="mt-4">
+            Hotels, resorts, restaurants, cruise lines and event companies all need people who understand how a hotel runs and how
+            to look after guests. Because you study every main department, you can find out what suits you before you specialise.
+          </p>
+          <p>
+            Studying online gives you a head start. By the time you finish, you could have both a qualification and real work
+            experience to show an employer.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/hotel-management" className="btn-primary">See the programme</Link>
+            <Link to="/register" className="btn-secondary">Register as a student</Link>
+          </div>
+        </section>
 
         <section id="vision" className="mt-14 scroll-mt-24">
           <h2 className="text-[1.8rem]">Vision and mission</h2>
@@ -54,31 +95,19 @@ export default function About() {
           </p>
           <h3 className="mt-5 font-sans text-[17px] font-bold">Mission</h3>
           <ul className="bullets">
-            <li>Teach hospitality as it is practised, in working kitchens, restaurants and rooms.</li>
+            <li>Teach hospitality as it is practised in working kitchens, restaurants and hotels.</li>
             <li>Keep the curriculum current by involving working hoteliers in designing and reviewing it.</li>
             <li>Expect professional standards of grooming, punctuality and conduct from the first day.</li>
-            <li>Support every student into a first job, or into further study.</li>
+            <li>Make hotel management education open to people who cannot move or stop working to study.</li>
+            <li>Support every student towards a first job, a better job or further study.</li>
           </ul>
-        </section>
-
-        <section id="approach" className="mt-14 scroll-mt-24">
-          <h2 className="text-[1.8rem]">How we teach</h2>
-          <p className="mt-4">
-            The short answer is: by doing, then talking about what happened. Most practical classes end with a debrief where the
-            instructor goes through what went right and what didn’t. Theory classes are kept small enough for discussion, and case
-            studies are drawn from hotels our faculty and alumni have worked in.
-          </p>
-          <p>
-            Every student also has a faculty mentor, who stays with them for the full four years. Mentors meet their students at
-            least once a month, help them choose a specialisation and keep in touch with them during industrial training.
-          </p>
         </section>
 
         <section id="dean" className="mt-14 scroll-mt-24">
           <h2 className="text-[1.8rem]">Dean’s message</h2>
           <div className="mt-5 border-l-[3px] border-gold bg-ivory p-6">
             <p>
-              When parents visit, they often ask me what kind of student does well here. My answer is usually the same: someone who
+              Parents often ask me what kind of student does well here. My answer is usually the same: someone who
               doesn’t mind being on their feet, who likes people more than they expected to, and who can take being corrected.
             </p>
             <p>
@@ -129,20 +158,6 @@ export default function About() {
             </table>
           </div>
           <p className="mt-3 text-[14px] text-muted">Faculty names to be added. The list will include links to individual profiles and publications.</p>
-        </section>
-
-        <section id="infrastructure" className="mt-14 scroll-mt-24">
-          <h2 className="text-[1.8rem]">Infrastructure</h2>
-          <p className="mt-4">Block C has three floors. In brief:</p>
-          <ul className="bullets">
-            <li><strong>Ground floor:</strong> training restaurant (48 covers), bar, front office lab and the school office.</li>
-            <li><strong>First floor:</strong> basic, quantity and advanced kitchens, the bakery and pastry lab, stores.</li>
-            <li><strong>Second floor:</strong> six housekeeping training rooms, linen room, classrooms and the computer lab.</li>
-          </ul>
-          <p className="mt-4">
-            Students also use the university’s library, sports grounds, hostels and auditorium. The{' '}
-            <Link to="/campus">campus page</Link> has photographs of each facility.
-          </p>
         </section>
 
         <section id="approvals" className="mt-14 scroll-mt-24">

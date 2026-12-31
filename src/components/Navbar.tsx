@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
 import Logo from './Logo'
 import { nav, university } from '../data/site'
+import { useAuth } from '../lib/auth'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -11,6 +12,7 @@ export default function Navbar() {
   const [mobileSub, setMobileSub] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+  const { user, logout } = useAuth()
   const dropRef = useRef<HTMLLIElement>(null)
 
   useEffect(() => {
@@ -67,10 +69,21 @@ export default function Navbar() {
         <div className="wrap flex h-[72px] items-center justify-between gap-6 sm:h-[88px]">
           <Logo />
           <div className="flex items-center gap-3">
-            <Link to="/admissions#enquiry" className="hidden text-[15px] font-semibold text-navy underline decoration-gold underline-offset-4 hover:decoration-navy md:block">
+            <Link to="/admissions#enquiry" className="hidden text-[15px] font-semibold text-navy underline decoration-gold underline-offset-4 hover:decoration-navy xl:block">
               Make an enquiry
             </Link>
-            <Link to="/admissions" className="btn-gold hidden sm:inline-flex">Apply now</Link>
+            {user ? (
+              <>
+                <Link to="/my-application" className="hidden whitespace-nowrap text-[15px] font-semibold text-navy hover:underline lg:block">My application</Link>
+                <button type="button" onClick={logout} className="btn-secondary hidden lg:inline-flex">Log out</button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="btn-secondary hidden whitespace-nowrap lg:inline-flex">Log in</Link>
+                <Link to="/register" className="btn-primary hidden lg:inline-flex">Register</Link>
+              </>
+            )}
+            <Link to="/admissions" className="btn-gold hidden whitespace-nowrap sm:inline-flex">Apply now</Link>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -190,6 +203,17 @@ export default function Navbar() {
               ))}
             </ul>
             <div className="space-y-2 border-t border-line p-5 text-[15px]">
+              {user ? (
+                <div className="flex items-center justify-between gap-3 pb-1">
+                  <Link to="/my-application" className="font-semibold text-navy hover:underline">My application</Link>
+                  <button type="button" onClick={logout} className="btn-secondary shrink-0">Log out</button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <Link to="/login" className="btn-secondary justify-center">Log in</Link>
+                  <Link to="/register" className="btn-primary justify-center">Register</Link>
+                </div>
+              )}
               <Link to="/admissions" className="btn-gold w-full justify-center">Apply now</Link>
               <p className="pt-2 text-muted">Admissions office: <a className="text-link" href={`tel:${university.admissionsPhone.replace(/\s/g, '')}`}>{university.admissionsPhone}</a></p>
             </div>
